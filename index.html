@@ -1,1 +1,66 @@
-<!DOCTYPE html><html lang="ja"><head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta http-equiv="X-UA-Compatible" content="ie=edge"> <title>リリオのスクリプト置き場</title> <link rel="stylesheet" href="css/bootstrap-reboot.css"> <link rel="stylesheet" href="css/style.css"> <!-- TwitterCard, SNS info --> <meta name="twitter:card" content="summary" /> <meta name="twitter:site" content="@ririo08" /> <meta property="og:url" content="https://ririo08.github.io/ririo-bookmarklet/" /> <meta property="og:title" content="リリオのスクリプト置き場" /> <meta property="og:description" content="リリオが作成したブックマークレットが置いてあります。" /> <meta property="og:image" content="https://ririo08.github.io/ririo-bookmarklet/img/summary.jpg" /></head><body> <div class="wrapper"> <h1>リリオのスクリプト置き場</h1> <p>by <a href="http://twitter.com/ririo08" target="_blank" rel="noopener noreferrer">ririo08</a></p> <p>リンクをブックマークバーにドラッグ＆ドロップで追加することが出来ます。</p> </div> <div class="wrapper"><h2 id="apple-music-nowplay-ツイートツール">Apple Music #nowplay ツイートツール</h2><p><a class="bookmarklet" href="javascript:(function(){let%20songName=document.getElementById('apple-music-player').title;let%20shareURL='https://twitter.com/share%3Ftext=';let%20shareHash='%20%23nowplaying';shareURL+=encodeURIComponent(songName)+encodeURIComponent(shareHash)+'%26url=none';window.open(shareURL,'_blank');console.log(shareURL)}())">AppleNowPlay</a></p></div><div class="wrapper"><h2 id="原曲も聴いてくれよな！ボタン">原曲も聴いてくれよな！ボタン</h2><p><a class="bookmarklet" href="javascript:(function(){const%20videoTitle=document.querySelector('[data-sessionlink=%22feature=player-title%22]').innerText;const%20videoId=document.querySelector('ytd-watch-flexy').getAttribute('video-id');const%20videoUrl=`https://youtu.be/${videoId}`;const%20shareText=`良かったら原曲も聴いてくれよな！\n\n${videoTitle}\n${videoUrl}`;navigator.clipboard.writeText(shareText)}())">原曲も聴いてくれよな！</a></p><p>以下の文体で YouTube のシェア文章を生成します。プロセカの原曲のリンクを作るために作ってみました。</p><p>良かったら原曲も聴いてくれよな！</p><p>きゅうくらりん / いよわ feat.可不（Kyu-kurarin / Iyowa feat.Kafu）<br><a href="https://youtu.be/2b1IexhKPz4">https://youtu.be/2b1IexhKPz4</a></p></div><div class="wrapper"><h2 id="みてるなう（twitterシェア機能版）">みてるなう（Twitterシェア機能版）</h2><p><a class="bookmarklet" href="javascript:(function(){let%20url=location.href;let%20title=encodeURIComponent(document.title);let%20tweetURL=`https://twitter.com/intent/tweet%3Furl=${url}%26text=${title}%26hashtags=miteru`;window.open(tweetURL,'_blank')}())">みてるなう</a></p><p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p><p>どこかで見た見てるなうを出来る限りjavascriptのみで機能するようなデザインをとってみました。</p><p>多分どんなページでも行けますが、タイトル属性のないページはエラーが出ると思います。</p></div><div class="wrapper"><h2 id="動画投稿用ツイートスクリプト">動画投稿用ツイートスクリプト</h2><p><a class="bookmarklet" href="javascript:(function(){const%20videoTitle=document.querySelector('meta[name=%22title%22]').content;const%20videoURL=document.querySelector('link[rel=%22shortlinkUrl%22]').href;const%20tweetText=`動画投稿▼\n\n${videoTitle}\n${videoURL}`;navigator.clipboard.writeText(tweetText)}())">動画投稿つぶやきくん</a></p><p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p><p>YouTube の動画再生ページにて起動することで特定の動画投稿用ツイート文をクリップボードにコピーします。</p><p>動画投稿に使える形式に変換されますが、気に入らない方は Github から頑張って編集してみてね！</p></div><div class="wrapper"><h2 id="積みゲー消化ルーレット">積みゲー消化ルーレット</h2><h3 id="2020-05-31-追記：現在は動かなくなっています。いつか修正するかもしれないです。">2020-05-31 追記：現在は動かなくなっています。いつか修正するかもしれないです。</h3><p><a class="bookmarklet" href="javascript:(function(){classCount=document.getElementsByClassName('gameListRow').length;console.log('ゲームの数%20=%20'+classCount);var%20random=Math.floor(Math.random()*classCount)+1;console.log(random);var%20gameList=document.querySelectorAll('.gameListRow');console.log(gameList[random]);gameList[random].id='thisgameiscool';document.getElementById('thisgameiscool').style.backgroundColor='%232d1616';window.location.hash='';window.location.hash='thisgameiscool'}())">積みゲー消化ルーレット</a></p><p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p><p>Steamのid/自分のID/games/?tab=all へ行き、スクリプトを起動することで自分のゲームが一つだけ選ばれ、BGカラーが変わるのでそれを遊んでください。</p></div><div class="wrapper"><h2 id="選択範囲の文字カウントツール">選択範囲の文字カウントツール</h2><p><a class="bookmarklet" href="javascript:(function(){let%20atext=window.getSelection().toString().length;window.alert(`選択された部分の文字数は${atext}です。（スペース込み）`)}())">選択範囲の文字カウントツール</a></p><p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p><p>文字数を数えたい部分を範囲選択してこのブックマークレットを起動することで数えてくれちゃいます。</p><p>スペース込みで計算されるので、英語文などは結構な数の計算をされるかも知れません。</p><p>スペース抜きで計算されるスクリプトもいずれ開発予定です。（待っててくれ！）</p></div> <footer> <p>こちらのサイトはPCのみの対応です。</p> <small class="w_cr">&copy;リリオ 2019</small> </footer></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>リリオのスクリプト置き場</title>
+    <link rel="stylesheet" href="css/bootstrap-reboot.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- TwitterCard, SNS info -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@ririo08" />
+    <meta property="og:url" content="https://ririo08.github.io/ririo-bookmarklet/" />
+    <meta property="og:title" content="リリオのスクリプト置き場" />
+    <meta property="og:description" content="リリオが作成したブックマークレットが置いてあります。" />
+    <meta property="og:image" content="https://ririo08.github.io/ririo-bookmarklet/img/summary.jpg" />
+</head>
+
+<body>
+    <div class="wrapper">
+        <h1>リリオのスクリプト置き場</h1>
+        <p>by <a href="http://twitter.com/ririo08" target="_blank" rel="noopener noreferrer">ririo08</a></p>
+        <p>リンクをブックマークバーにドラッグ＆ドロップで追加することが出来ます。</p>
+    </div>
+    <div class="wrapper"><h2>Apple Music #nowplay ツイートツール</h2>
+<p><a class="bookmarklet" href="javascript:void%20(()%3D%3E%7Bvar%20n%3Ddocument.getElementById(%22apple-music-player%22).title%2Ce%3D%22https%3A%2F%2Ftwitter.com%2Fshare%3Ftext%3D%22%2Ct%3D%22%20%23nowplaying%22%3Be%2B%3DencodeURIComponent(n)%2BencodeURIComponent(t)%2B%22%26url%3Dnone%22%3Bwindow.open(e%2C%22_blank%22)%3Bconsole.log(e)%3B%7D)()%3B">AppleNowPlay</a></p>
+</div>
+<div class="wrapper"><h2>原曲も聴いてくれよな！ボタン</h2>
+<p><a class="bookmarklet" href="javascript:void%20(()%3D%3E%7Bvar%20e%3Ddocument.querySelector('%5Bdata-sessionlink%3D%22feature%3Dplayer-title%22%5D').innerText%2Ct%3Ddocument.querySelector(%22ytd-watch-flexy%22).getAttribute(%22video-id%22)%2Co%3D%60https%3A%2F%2Fyoutu.be%2F%24%7Bt%7D%60%2Ci%3D%60%E8%89%AF%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%89%E5%8E%9F%E6%9B%B2%E3%82%82%E8%81%B4%E3%81%84%E3%81%A6%E3%81%8F%E3%82%8C%E3%82%88%E3%81%AA%EF%BC%81%0A%0A%24%7Be%7D%0A%24%7Bo%7D%60%3Bnavigator.clipboard.writeText(i)%3B%7D)()%3B">原曲も聴いてくれよな！</a></p>
+<p>以下の文体で YouTube のシェア文章を生成します。プロセカの原曲のリンクを作るために作ってみました。</p>
+<p>良かったら原曲も聴いてくれよな！</p>
+<p>きゅうくらりん / いよわ feat.可不（Kyu-kurarin / Iyowa feat.Kafu）<br><a href="https://youtu.be/2b1IexhKPz4">https://youtu.be/2b1IexhKPz4</a></p>
+</div>
+<div class="wrapper"><h2>みてるなう（Twitterシェア機能版）</h2>
+<p><a class="bookmarklet" href="javascript:void%20(()%3D%3E%7Bvar%20t%3Dlocation.href%2Ce%3DencodeURIComponent(document.title)%2Cn%3D%60https%3A%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl%3D%24%7Bt%7D%26text%3D%24%7Be%7D%26hashtags%3Dmiteru%60%3Bwindow.open(n%2C%22_blank%22)%3B%7D)()%3B">みてるなう</a></p>
+<p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p>
+<p>どこかで見た見てるなうを出来る限りjavascriptのみで機能するようなデザインをとってみました。</p>
+<p>多分どんなページでも行けますが、タイトル属性のないページはエラーが出ると思います。</p>
+</div>
+<div class="wrapper"><h2>動画投稿用ツイートスクリプト</h2>
+<p><a class="bookmarklet" href="javascript:void%20(()%3D%3E%7Bvar%20e%3Ddocument.querySelector('meta%5Bname%3D%22title%22%5D').content%2Ct%3Ddocument.querySelector('link%5Brel%3D%22shortlinkUrl%22%5D').href%2Cn%3D%60%E5%8B%95%E7%94%BB%E6%8A%95%E7%A8%BF%E2%96%BC%0A%0A%24%7Be%7D%0A%24%7Bt%7D%60%3Bnavigator.clipboard.writeText(n)%3B%7D)()%3B">動画投稿つぶやきくん</a></p>
+<p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p>
+<p>YouTube の動画再生ページにて起動することで特定の動画投稿用ツイート文をクリップボードにコピーします。</p>
+<p>動画投稿に使える形式に変換されますが、気に入らない方は Github から頑張って編集してみてね！</p>
+</div>
+<div class="wrapper"><h2>積みゲー消化ルーレット</h2>
+<h3>2020-05-31 追記：現在は動かなくなっています。いつか修正するかもしれないです。</h3>
+<p><a class="bookmarklet" href="javascript:void%20(()%3D%3E%7BclassCount%3Ddocument.getElementsByClassName(%22gameListRow%22).length%3Bconsole.log(%22%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%AE%E6%95%B0%20%3D%20%22%2BclassCount)%3Bvar%20o%3DMath.floor(Math.random()*classCount)%2B1%3Bconsole.log(o)%3Bvar%20e%3Ddocument.querySelectorAll(%22.gameListRow%22)%3Bconsole.log(e%5Bo%5D)%3Be%5Bo%5D.id%3D%22thisgameiscool%22%3Bdocument.getElementById(%22thisgameiscool%22).style.backgroundColor%3D%22%232d1616%22%3Bwindow.location.hash%3D%22%22%3Bwindow.location.hash%3D%22thisgameiscool%22%3B%7D)()%3B">積みゲー消化ルーレット</a></p>
+<p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p>
+<p>Steamのid/自分のID/games/?tab=all へ行き、スクリプトを起動することで自分のゲームが一つだけ選ばれ、BGカラーが変わるのでそれを遊んでください。</p>
+</div>
+<div class="wrapper"><h2>選択範囲の文字カウントツール</h2>
+<p><a class="bookmarklet" href="javascript:void%20(()%3D%3E%7Bvar%20t%3Dwindow.getSelection().toString().length%3Bwindow.alert(%60%E9%81%B8%E6%8A%9E%E3%81%95%E3%82%8C%E3%81%9F%E9%83%A8%E5%88%86%E3%81%AE%E6%96%87%E5%AD%97%E6%95%B0%E3%81%AF%24%7Bt%7D%E3%81%A7%E3%81%99%E3%80%82%EF%BC%88%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E8%BE%BC%E3%81%BF%EF%BC%89%60)%3B%7D)()%3B">選択範囲の文字カウントツール</a></p>
+<p>上記のリンクをブックマークバーにドラッグ＆ドロップで追加します。</p>
+<p>文字数を数えたい部分を範囲選択してこのブックマークレットを起動することで数えてくれちゃいます。</p>
+<p>スペース込みで計算されるので、英語文などは結構な数の計算をされるかも知れません。</p>
+<p>スペース抜きで計算されるスクリプトもいずれ開発予定です。（待っててくれ！）</p>
+</div>
+    <footer>
+        <p>こちらのサイトはPCのみの対応です。</p>
+        <small class="w_cr">&copy;リリオ 2019</small>
+    </footer>
+</body>
+
+</html>
