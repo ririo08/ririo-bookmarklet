@@ -1,38 +1,34 @@
-import { bookmarkletter } from "bookmarkletter"
-import fs from "fs-extra"
-import { marked } from "marked"
+import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { marked } from "marked";
 
-// ファイルパス取得
-const filepath = fs.readdirSync("src")
+const sections = [];
+for (const item of readdirSync("src").sort()) {
+  const result = await Bun.build({
+    entrypoints: [`src/${item}/src.js`],
+    target: "browser",
+    format: "iife",
+    minify: true,
+    write: false,
+  });
+  if (!result.success || result.outputs.length !== 1) {
+    throw new Error(`Could not bundle ${item}`);
+  }
 
-// ソース取得
-const srcs = []
-for (const item of filepath) {
-  const src = fs.readFileSync(`src/${item}/src.js`, "utf-8")
-  const res = bookmarkletter(src)
-  srcs.push(res)
+  // Use a void completion value so executing the URL cannot replace the page.
+  const code = (await result.outputs[0].text()).trim();
+  const url = `javascript:${encodeURIComponent(`void ${code}`)}`;
+  const readme = readFileSync(`src/${item}/README.md`, "utf8");
+  const doc = marked.parse(readme);
+  const placeholder = 'href="TARGET"';
+  if (!doc.includes(placeholder)) throw new Error(`Missing bookmarklet link in ${item}`);
+  sections.push(`<div class="wrapper">${doc.replace(
+    placeholder,
+    () => `class="bookmarklet" href="${url}"`,
+  )}</div>`);
 }
 
-// README.md取得
-const docs = []
-for (const item of filepath) {
-  const src = marked.parse(fs.readFileSync(`src/${item}/README.md`, "utf-8")).replace('<a', '<a class="bookmarklet"')
-  docs.push(src)
-}
-
-// ドキュメント生成
-let doc = ""
-docs.forEach((v, i) => {
-  doc += '<div class="wrapper">'
-  doc += v.replace("TARGET", srcs[i])
-  doc += '</div>'
-})
-
-let html = fs.readFileSync("docs/index.html", "utf-8")
-const res = html.replace("<!-- TARGET -->", doc)
-
-fs.mkdirsSync("dist");
-fs.copySync("docs/css/", "dist/css/")
-fs.copySync("docs/img/", "dist/img/")
-fs.writeFileSync("dist/index.html", res.replace(/\s{2}/g, '').replace(/\n/g, ''))
-
+const html = readFileSync("docs/index.html", "utf8");
+mkdirSync("dist", { recursive: true });
+cpSync("docs/css", "dist/css", { recursive: true });
+cpSync("docs/img", "dist/img", { recursive: true });
+writeFileSync("dist/index.html", html.replace("<!-- TARGET -->", () => sections.join("\n")));
