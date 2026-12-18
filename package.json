@@ -8,15 +8,12 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "nodemon main.js",
-    "build": "node main.js"
+    "dev": "bun dev.js",
+    "build": "bun main.js",
+    "test": "bun test"
   },
   "dependencies": {
-    "bookmarkletter": "^0.1.1",
-    "fs-extra": "^10.1.0",
-    "marked": "^4.2.3"
+    "marked": "^18.4.2"
   },
-  "devDependencies": {
-    "nodemon": "^2.0.20"
-  }
+  "packageManager": "bun@1.4.5"
 }
